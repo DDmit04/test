@@ -4,26 +4,30 @@
 
 ## Запуск
 
-Загрузка репозитория 
+- Загрузка репозитория:
 
 ```
-git clone ...
-cd ...
+git clone https://github.com/DDmit04/test.git
+cd test
 ```
 
-Запуск заранее собранного образа
+- Создать и заполнить файлы `.env` и `config.env` по образцу
+- Запуск контейенров:
+```
+docker-compose up -d
+```
 
-`docker-compose up -d`
-
-Сборка образа самостоятельно 
-- Создать и заполнить в корне репозитория файлы `.env` и `config.env` по примеру ниже
+Сборка образа самостоятельно: 
+- Создать и заполнить файлы `.env` и `config.env` по образцу
+- Запустить сборку:
 ```
 cd ./build
 make build
-cd ..
-docker-compose up -d
 ```
 ## Тестирование
+```
+go test -v ./...
+```
 
 ## Docker-compose
 ```
@@ -71,6 +75,13 @@ PORT=80
 # данные для подключения к БД
 PG_HOST=postgres
 PG_PORT=5432
+PG_SCHEMA=test
+
+# значения для БД, которые затрутся значениями из .env (оставлены для локального запуска)
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=postgres
+# из POSTGRES_DB .env
+PG_DATABASE=test
 
 # данные для настройки пула соединений БД
 PG_MAX_CONNS=100
@@ -116,6 +127,10 @@ POSTGRES_DB=test
 Где:
 - `valletId` - идентефикатор счёта в виде UUID
 - `amount` - количество средств на счету, участвующих в операции
+
+Ошибки:
+- 400 - если передан невалидный valletId
+
 
 ### Изменение информации о счёте
 
