@@ -55,9 +55,10 @@ func (c *Controller) doWallet(w http.ResponseWriter, r *http.Request) error {
 		render.JSON(w, r, validateRes)
 		return nil
 	}
+	waletId, _ := uuid.Parse(request.WalletId)
 
 	service := injector.Services().Wallet()
-	res, err := service.ChangeWallet(request.WalletId, request.Amount, request.OperationType)
+	res, err := service.ChangeWallet(waletId, request.Amount, request.OperationType)
 	if err != nil {
 		return err
 	}
@@ -78,7 +79,7 @@ func (c *Controller) getWallet(w http.ResponseWriter, r *http.Request) error {
 		return nil
 	}
 	service := injector.Services().Wallet()
-	res, err := service.GetWallet(id)
+	res, err := service.GetWallet(id.String())
 	if err != nil {
 		return err
 	}

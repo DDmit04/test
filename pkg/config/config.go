@@ -13,7 +13,7 @@ var (
 	once   sync.Once
 )
 
-const cfgPath = "../config.env"
+const cfgPath = "./config.env"
 
 type ModuleConfig struct {
 	Host    string       `yaml:"host" env:"HOST" env-default:"localhost"`

@@ -20,7 +20,9 @@ func ResponseFromError(err error) net.ErrorResponse {
 	ok := errors.As(err, &moduleError)
 	if ok {
 		response = net.FromModuleError(moduleError)
-		errToLog = *moduleError.BaseError
+		if moduleError.BaseError != nil {
+			errToLog = *moduleError.BaseError
+		}
 	} else {
 		response = net.FromUnexpectedError()
 	}

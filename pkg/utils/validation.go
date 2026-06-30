@@ -13,6 +13,7 @@ import (
 func ResponseFromValidationError(validationErrs validator.ValidationErrors) net.ErrorResponse {
 	var errMsgs []string
 	for _, err := range validationErrs {
+		//TODO добавить ещё сообщений
 		switch err.ActualTag() {
 		case "required":
 			msg := fmt.Sprintf(
@@ -23,6 +24,12 @@ func ResponseFromValidationError(validationErrs validator.ValidationErrors) net.
 		case "uuid":
 			msg := fmt.Sprintf(
 				"Поле \"%s\" должно содержать валидный UUID",
+				err.Field(),
+			)
+			errMsgs = append(errMsgs, msg)
+		case "uuid4":
+			msg := fmt.Sprintf(
+				"Поле \"%s\" должно содержать валидный UUID4",
 				err.Field(),
 			)
 			errMsgs = append(errMsgs, msg)

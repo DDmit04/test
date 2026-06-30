@@ -62,13 +62,12 @@ func (i *OrmConnectionsInjector) mustMigrate() error {
 
 // Создание начальных данных в БД так как API ручка для добавления записей не предусмотрена
 func (i *OrmConnectionsInjector) createInitialData() {
-	schema := pgx.Identifier{i.DatabaseConfig.Schema}.Sanitize()
 	var count int64
 	i.connection.Model(&wallet.Wallet{}).Count(&count)
 	if count == 0 {
-		i.connection.Exec(fmt.Sprintf("INSERT INTO %s.wallets DEFAULT VALUES", schema))
-		i.connection.Exec(fmt.Sprintf("INSERT INTO %s.wallets DEFAULT VALUES", schema))
-		i.connection.Exec(fmt.Sprintf("INSERT INTO %s.wallets DEFAULT VALUES", schema))
+		i.connection.Create(&wallet.Wallet{})
+		i.connection.Create(&wallet.Wallet{})
+		i.connection.Create(&wallet.Wallet{})
 	}
 }
 

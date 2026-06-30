@@ -24,7 +24,7 @@ func NewWalletService(orm *gorm.DB) *WalletService {
 	}
 }
 
-func (w WalletService) GetWallet(id uuid.UUID) (*wallet.Wallet, error) {
+func (w WalletService) GetWallet(id string) (*wallet.Wallet, error) {
 	wall := &wallet.Wallet{}
 	qRes := w.orm.First(&wall, id)
 	err := qRes.Error
@@ -42,7 +42,6 @@ func (w WalletService) ChangeWallet(
 	amount float64,
 	operation wallet.OperationType,
 ) (*wallet.Wallet, error) {
-
 	exptr := "amount + ?"
 	if operation == wallet.WithdrawOperation {
 		exptr = "amount - ?"
@@ -55,6 +54,9 @@ func (w WalletService) ChangeWallet(
 		Update("amount", gorm.Expr(exptr, amount))
 	if res.Error != nil {
 		return nil, net.DatabaseError("Ошибка при обновлении записи", &res.Error)
+	}
+	if res.RowsAffected < 0 {
+		return nil, net.DatabaseError("Запись не найдена", nil)
 	}
 	return wall, nil
 }
