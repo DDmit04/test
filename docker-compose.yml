@@ -1,0 +1,33 @@
+version: "3"
+services:
+
+  wallet:
+    image: docker.io/ddmit04/test:0.0.1
+    restart: always
+    ports:
+      - "${HOST_PORT}:${CONTAINER_PORT}"
+    environment:
+      - PORT=${CONTAINER_PORT}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - PG_DATABASE=${POSTGRES_DB}
+    env_file: ./config.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    image: "postgres:15"
+    restart: always
+    env_file: ./config.env
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: test
+    volumes:
+      - ${PWD}/DB:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_PASSWORD}" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
