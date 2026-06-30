@@ -11,14 +11,14 @@ git clone https://github.com/DDmit04/test.git
 cd test
 ```
 
-- Создать и заполнить файлы `.env` и `config.env` по образцу
+- Создать и заполнить файлы `.env` и `config.env` по образцу `.template` файлов
 - Запуск контейенров:
 ```
 docker-compose up -d
 ```
 
 Сборка образа самостоятельно: 
-- Создать и заполнить файлы `.env` и `config.env` по образцу
+- Создать и заполнить файлы `.env` и `config.env` по образцу `.template` файлов
 - Запустить сборку:
 ```
 cd ./build
