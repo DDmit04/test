@@ -55,8 +55,8 @@ func (w WalletService) ChangeWallet(
 	if res.Error != nil {
 		return nil, net.DatabaseError("Ошибка при обновлении записи", &res.Error)
 	}
-	if res.RowsAffected < 0 {
-		return nil, net.DatabaseError("Запись не найдена", nil)
+	if res.RowsAffected <= 0 {
+		return nil, net.NotFound("Запись не найдена", nil)
 	}
 	return wall, nil
 }
